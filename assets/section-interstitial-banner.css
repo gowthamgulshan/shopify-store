@@ -1,0 +1,44 @@
+[class*='interstitial-banner--'] {
+  overflow: hidden;
+}
+
+.interstitial__media,
+.interstitial__media .media,
+.interstitial__media img,
+.interstitial__media video,
+.interstitial__media iframe {
+  width: 100%;
+  height: 100%;
+}
+
+.interstitial__media img,
+.interstitial__media video,
+.interstitial__media iframe {
+  object-fit: cover;
+}
+
+.interstitial__box {
+  width: min(64rem, 100%);
+  padding: 2.4rem;
+  border-radius: 1.2rem;
+  background: rgba(0, 0, 0, 0.26);
+  text-align: inherit;
+}
+
+.interstitial__heading {
+  margin: 0;
+}
+
+.interstitial__text {
+  margin: 1.2rem 0 0;
+}
+
+.interstitial__box .button {
+  margin-top: 2rem;
+}
+
+@media screen and (max-width: 749px) {
+  .interstitial__box {
+    padding: 1.8rem;
+  }
+}

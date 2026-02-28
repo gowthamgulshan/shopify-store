@@ -1,0 +1,33 @@
+.brand-story__content-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.6rem;
+}
+
+.brand-story__heading,
+.brand-story__text > *:first-child {
+  margin-top: 0;
+}
+
+.brand-story__text > *:last-child {
+  margin-bottom: 0;
+}
+
+.brand-story__image {
+  overflow: hidden;
+  border-radius: 0.8rem;
+}
+
+.brand-story__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media screen and (max-width: 749px) {
+  .brand-story__content {
+    margin-bottom: 1.6rem;
+  }
+}
