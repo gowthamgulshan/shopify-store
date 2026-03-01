@@ -1,16 +1,24 @@
-# Creates a Shopify theme zip with CORRECT structure for submission
+# Creates a Shopify theme package zip using Shopify CLI (recommended for validator compatibility)
 # Run: powershell -ExecutionPolicy Bypass -File .\create-theme-zip.ps1
 
 $themeDir = $PSScriptRoot
-$zipPath = Join-Path $themeDir "premium-d2c-fashion-theme.zip"
-
-if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
-
-# Must zip CONTENTS of theme folder so config/ is at zip ROOT (not inside parent folder)
 Set-Location $themeDir
 
-$toZip = @("config", "layout", "sections", "snippets", "templates", "assets", "locales")
-Compress-Archive -Path $toZip -DestinationPath $zipPath -Force
+if (-not (Get-Command shopify -ErrorAction SilentlyContinue)) {
+  Write-Error "Shopify CLI is not installed or not in PATH."
+  exit 1
+}
 
-Write-Host "Created: $zipPath"
-Write-Host "Upload to Shopify. Do NOT zip the parent folder - only these folders."
+$existing = Get-ChildItem -Path $themeDir -Filter "*.zip" -File
+$existing | Where-Object { $_.Name -match "premium-d2c-fashion-theme\.zip|^Premium D2C Fashion-.*\.zip$" } | Remove-Item -Force
+
+shopify theme package --path .
+
+$zip = Get-ChildItem -Path $themeDir -Filter "Premium D2C Fashion-*.zip" -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+if (-not $zip) {
+  Write-Error "Packaging completed, but zip file was not found."
+  exit 1
+}
+
+Write-Host "Created: $($zip.FullName)"
+Write-Host "Upload this zip file to Shopify."
